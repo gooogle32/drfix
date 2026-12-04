@@ -344,6 +344,13 @@ footer .wrap{border-top-color:rgba(255,255,255,.08)}
   .ord{padding:70px 0 50px}
 }
 
+
+.shot{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.shot img{width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:50% 45%}
+.shot:first-child img{filter:brightness(.55) saturate(.9)}
+.vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(10,11,13,.85)),linear-gradient(180deg,rgba(10,11,13,.6),transparent 22%,transparent 60%,rgba(10,11,13,.85))}
+.reticle{position:absolute;left:50%;top:50%;width:min(70vmin,620px);height:min(70vmin,620px);transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+.glow{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -370,8 +377,8 @@ footer .wrap{border-top-color:rgba(255,255,255,.08)}
     <div class="glow" aria-hidden="true"></div>
     <div class="intro" id="intro">
       <div class="esd"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 2 42 37H2Z" fill="#f5c800" stroke="#0a0b0d" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 30c2-6 8-7 8-12m-3 12c1-3 4-4 4-7" fill="none" stroke="#0a0b0d" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="15" r="2.2" fill="#0a0b0d"/></svg><span>Dr.Fix · Ульяновск<br>ремонт под микроскопом</span></div>
-      <h1>Разберём до&nbsp;винтика<span>Телефоны, ноутбуки, приставки — и всё, что на плате</span></h1>
-      <p class="lead">Чиним на уровне компонентов, часто в день обращения. Листайте — покажем, что внутри и что мы с этим делаем.</p>
+      <h1>Заглянем внутрь<span>Телефоны, ноутбуки, приставки — и всё, что на плате</span></h1>
+      <p class="lead">Это наш стол и наш микроскоп. Листайте — покажем, что видим под ним и сколько это стоит.</p>
       <div class="ia"><a class="btn" href="#order">Оставить заявку <svg><use href="#i-arrow"/></svg></a><span class="rt"><b class="num">4.8</b> в 2ГИС · 82 оценки</span></div>
     </div>
     <div class="actname" id="actname" aria-live="polite"><b id="actt">Телефон</b><span class="num" id="actn">1 / 3</span></div>
@@ -576,7 +583,6 @@ window.drfixPick=(d,sy)=>{dev=d;sym=DEV[d].some(x=>x[0]===sy)?sy:DEV[d][0][0];re
 
 
 </script>
-<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
-<script type="module" src="./scene3d.js"></script>
+<script src="./shots.js"></script>
 </body>
 </html>
