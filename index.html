@@ -58,12 +58,13 @@ button{cursor:pointer;border:0;background:none}
   linear-gradient(160deg,var(--bag3),var(--bag1) 35%,var(--bag2) 75%,#c1c6cc);
   overflow:hidden;padding:46px 0 70px}
 .bag::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 20%,rgba(255,255,255,.35) 21%,transparent 23% 64%,rgba(255,255,255,.25) 65%,transparent 66%);mix-blend-mode:soft-light}
-.bag .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start;z-index:1}
+.bag .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:'t l' 'm l';column-gap:48px;align-items:start;z-index:1}
+.print{grid-area:t}.media{grid-area:m}.label{grid-area:l}
 .print{position:relative}
 .esd{display:flex;align-items:center;gap:12px;margin-bottom:26px;font:600 13px/1.25 var(--B);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
 .esd svg{width:44px;height:40px;flex:0 0 auto}
-h1{font:700 clamp(44px,6.1vw,92px)/.94 var(--D);text-transform:uppercase;letter-spacing:-.01em;max-width:11ch}
-h1 span{display:block;color:var(--ink2);font-weight:500}
+h1{font:700 clamp(42px,5.4vw,82px)/.95 var(--D);text-transform:uppercase;letter-spacing:-.01em;max-width:13ch}
+h1 span{display:block;color:var(--ink2);font-weight:500;font-size:.58em;margin-top:.25em;letter-spacing:0}
 .lead{max-width:46ch;margin:22px 0 0;font-size:18px;color:var(--ink2)}
 .window{position:relative;margin-top:34px;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#9aa1a8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .window img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05);opacity:0;transition:opacity .7s var(--ease)}
@@ -98,7 +99,7 @@ h1 span{display:block;color:var(--ink2);font-weight:500}
 .go{width:100%;margin-top:18px;height:56px}
 .note{margin-top:10px;font-size:12px;color:var(--mut);text-align:center}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.stamp{position:absolute;right:22px;top:92px;z-index:3;padding:10px 16px;border:3px solid var(--stamp);border-radius:8px;color:var(--stamp);font:700 30px/1 var(--D);text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg) scale(1.6);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .2s;mix-blend-mode:multiply}
+.stamp{position:absolute;right:22px;top:92px;z-index:3;padding:10px 16px;border:3px solid var(--stamp);border-radius:8px;color:var(--stamp);font:700 30px/1 var(--D);text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg) scale(1.25);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .2s;mix-blend-mode:multiply}
 .stamp small{display:block;font:600 11px var(--M);letter-spacing:0;margin-top:4px;text-align:center}
 .label.done .stamp{opacity:.92;transform:rotate(-12deg) scale(1)}
 .label.done .go{background:#2c7a3f}
@@ -149,7 +150,7 @@ section{padding:96px 0}
 
 /* odd things */
 .odd{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
-.zip{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(235,238,241,.55));border-radius:10px;padding:22px 18px 18px;box-shadow:0 18px 30px -22px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.8);flex:1 1 220px;max-width:300px}
+.zip{position:relative;box-sizing:border-box;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(235,238,241,.55));border-radius:10px;padding:22px 18px 18px;box-shadow:0 18px 30px -22px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.8);flex:1 1 calc(33.333% - 16px);min-width:220px}
 .zip::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:4px;border-radius:2px;background:linear-gradient(90deg,#c62e2e,#d44 50%,#c62e2e)}
 .zip:nth-child(2n){transform:rotate(1.2deg)}.zip:nth-child(3n){transform:rotate(-1.4deg)}
 .zip .tag{display:inline-block;background:var(--paper);border-radius:6px;padding:4px 8px;font:600 11px var(--M);color:var(--mut);margin-bottom:10px}
@@ -187,7 +188,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .mbar{display:none}
 
 @media (max-width:980px){
-  .bag .wrap,.mgrid,.rgrid,.cgrid{grid-template-columns:1fr}
+  .mgrid,.rgrid,.cgrid{grid-template-columns:1fr}
+  .bag .wrap{grid-template-columns:1fr;grid-template-areas:'t' 'l' 'm'}
+  .label{margin-top:28px}
   .score{position:static}
   .seal nav{display:none}
 }
@@ -252,6 +255,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="esd"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 2 42 37H2Z" fill="#f5c800" stroke="#121314" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 30c2-6 8-7 8-12m-3 12c1-3 4-4 4-7" fill="none" stroke="#121314" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="15" r="2.2" fill="#121314"/></svg><span>Сервисный центр Dr.Fix<br>ремонт под микроскопом</span></div>
       <h1>Чиним на уровне платы<span>часто — в день обращения</span></h1>
       <p class="lead">Телефоны, ноутбуки, ПК, планшеты, приставки. Беремся за то, от чего отказались в других сервисах: пайка, перекатка чипов, восстановление после воды.</p>
+    </div>
+    <div class="media">
       <div class="window">
         <img src="https://i6.photo.2gis.com/images/branch/0/30258560106726521_3a01_640x.jpg" alt="Плата iPhone в держателе на рабочем месте Dr.Fix" fetchpriority="high" decoding="async" onload="this.classList.add('ld')">
         <div class="cap">Плата iPhone на столе мастера</div>
